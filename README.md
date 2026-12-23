@@ -53,7 +53,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
    - `:LspInfo` (o `:checkhealth lsp`) → `basedpyright` activo con `root=/home/.../proyecto-python`.
    - Sobre `Perro`, `Gato` o `presentar` pulsa `gd` → salta a su definición.
    - Sobre un import (`zoo.utilidades`) pulsa `gd` → abre el módulo `zoo/utilidades.py`.
-   - `F9` sobre `presentar(mascota)` y `F5` → elige la configuración `file`. `F9` marca la línea con un punto rojo `●`.
+   - `F9` sobre `presentar(mascota)` y `F5` → arranca automáticamente con la configuración `file` (no pregunta qué configuración elegir). `F9` marca la línea con un punto rojo `●`.
    - En la pausa: `F10` (Step Over), `F11` (Step Into), `F12` (Step Out). La línea de ejecución actual se marca con `▶` y se resalta el fondo (`DapStoppedLine`); al avanzar, ambas marcas se mueven con el cursor.
    - Al iniciar la sesión se abre el panel: izquierda variables (Scopes), Breakpoints, Stacks, Watches; abajo REPL con **botones clicables** y consola.
    - `<space>du` muestra/oculta el panel.
@@ -86,7 +86,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 - `F10` (Step Over): ejecuta la línea actual sin entrar en las funciones que llama.
 - `F11` (Step Into): entra en la función llamada y salta a su definición.
 - `F12` (Step Out): termina la ejecución de la función actual y vuelve a quien la llamó.
-- `F5` (Continue): reanuda la ejecución hasta el siguiente breakpoint o hasta el final.
+- `F5` (Continue): si no hay sesión, arranca automáticamente con la configuración `file` (sin preguntar); si ya está pausada, reanuda hasta el siguiente breakpoint o hasta el final.
 - `F9` (Breakpoint): activa/desactiva un punto de interrupción en la línea actual (punto rojo `●`).
 - `gd` (Go to Definition): salta a la definición de una función, clase, módulo o paquete.
 - `gD` (Go to Declaration): salta a la declaración.

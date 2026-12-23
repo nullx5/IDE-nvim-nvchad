@@ -238,7 +238,37 @@ return {
       dap.listeners.after.event_terminated["dapui_config"] = on_finished
       dap.listeners.after.event_exited["dapui_config"] = on_finished
 
-      map("n", "<F5>", dap.continue, { desc = "DAP: Start/Continue" })
+      local function start_or_continue()
+        if dap.session() then
+          dap.continue()
+          return
+        end
+
+        local configs = dap.configurations[vim.bo.filetype] or {}
+        local chosen
+        for _, c in ipairs(configs) do
+          if c.name == "file" then
+            chosen = c
+            break
+          end
+        end
+        if not chosen then
+          for _, c in ipairs(configs) do
+            if c.request == "launch" then
+              chosen = c
+              break
+            end
+          end
+        end
+        chosen = chosen or configs[1]
+        if chosen then
+          dap.run(chosen)
+        else
+          dap.continue()
+        end
+      end
+
+      map("n", "<F5>", start_or_continue, { desc = "DAP: Start/Continue" })
       map("n", "<F9>", dap.toggle_breakpoint, { desc = "DAP: Toggle Breakpoint" })
       map("n", "<F10>", dap.step_over, { desc = "DAP: Step Over" })
       map("n", "<F11>", dap.step_into, { desc = "DAP: Step Into" })
