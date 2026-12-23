@@ -52,16 +52,16 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 
    - `:LspInfo` (o `:checkhealth lsp`) → `basedpyright` activo con `root=/home/.../proyecto-python`.
    - Sobre `Perro`, `Gato` o `presentar` pulsa `gd` → salta a su definición.
-   - Sobre un import (`zoo.utilidades`) pulsa `gd` → abre el módulo/`__init__.py`.
+   - Sobre un import (`zoo.utilidades`) pulsa `gd` → abre el módulo `zoo/utilidades.py`.
    - `F9` sobre `presentar(mascota)` y `F5` → elige la configuración `file`.
    - En la pausa: `F10` (Step Over), `F11` (Step Into), `F12` (Step Out).
    - Al iniciar la sesión se abre el panel: izquierda variables (Scopes), Breakpoints, Stacks, Watches; abajo REPL con **botones clicables** y consola.
-   - `<leader>du` muestra/oculta el panel.
-   - `<leader>dq` cierra el panel y termina la sesión.
+   - `<space>du` muestra/oculta el panel.
+   - `<space>dq` cierra el panel y termina la sesión.
 
 ## Atajos
 
-`<leader>` es la barra espaciadora.
+`<space>` es la barra espaciadora.
 
 | Acción | Tecla |
 |---|---|
@@ -72,16 +72,16 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 | Step Out | `F12` |
 | Go to Definition | `gd` |
 | Go to Declaration | `gD` |
-| Peek Definition (flotante) | `<leader>pd` |
-| Panel de variables / DAP UI | `<leader>du` |
-| Cerrar UI y terminar sesión | `<leader>dq` |
-| REPL de depuración | `<leader>dr` |
-| Diagnósticos LSP (loclist) | `<leader>ds` |
-| Formatear | `<leader>fm` |
+| Peek Definition (flotante) | `<space>pd` |
+| Panel de variables / DAP UI | `<space>du` |
+| Cerrar UI y terminar sesión | `<space>dq` |
+| REPL de depuración | `<space>dr` |
+| Diagnósticos LSP (loclist) | `<space>ds` |
+| Formatear | `<space>fm` |
 
 ## Archivos añadidos/modificados
 
-- `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` con `root_markers` (incluye `main.py`/`app.py`), `vim.lsp.enable(...)` y el Peek Definition `<leader>pd`.
+- `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` con `root_markers` (incluye `main.py`/`app.py`), `vim.lsp.enable(...)` y el Peek Definition `<space>pd`.
 - `lua/plugins/dap.lua`: `nvim-dap` con `lazy = false` (clave para que los atajos existan desde el inicio), `nvim-dap-ui` (layout + controles clicables), `nvim-dap-python`, `nvim-dap-virtual-text`; todos los keymaps DAP.
 - El resto es tu configuración NvChad original.
 
@@ -90,6 +90,6 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 - `gd` no salta: `:LspInfo` debe mostrar `basedpyright` y un `root` válido (no `nil`). Si no, instala con `:MasonInstall basedpyright`, asegúrate de que existe `pyrightconfig.json`/`pyproject.toml`/`.git`/`main.py` en la raíz y reinicia.
 - `F5`/`F9`/`F10` no hacen nada: el plugin DAP no se cargó; verifica `lazy = false` en `lua/plugins/dap.lua` y reinicia (en NvChad `defaults = { lazy = true }` deja los plugins sin triggers sin cargar).
 - `debugpy` no encontrado: `:MasonInstall debugpy`; si sigue fallando, instala `python3-venv` y repite.
-- El panel no aparece: debe estar en pausa (`F5` con breakpoint); `<leader>du` lo alterna.
+- El panel no aparece: debe estar en pausa (`F5` con breakpoint); `<space>du` lo alterna.
 - Los botones de depuración no se ven: están en la barra (winbar) del panel REPL inferior; requiere Neovim con `+winbar` (0.11 lo tiene).
 - `file` importa mal `zoo`: abre Neovim desde la raíz del proyecto (`cd ~/proyecto-python`).
