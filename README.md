@@ -79,6 +79,17 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 | Diagnósticos LSP (loclist) | `<space>ds` |
 | Formatear | `<space>fm` |
 
+## Eventos de depuración
+
+- `F10` (Step Over): ejecuta la línea actual sin entrar en las funciones que llama.
+- `F11` (Step Into): entra en la función llamada y salta a su definición.
+- `F12` (Step Out): termina la ejecución de la función actual y vuelve a quien la llamó.
+- `F5` (Continue): reanuda la ejecución hasta el siguiente breakpoint o hasta el final.
+- `F9` (Breakpoint): activa/desactiva un punto de interrupción en la línea actual (punto rojo `●`).
+- `gd` (Go to Definition): salta a la definición de una función, clase, módulo o paquete.
+- `gD` (Go to Declaration): salta a la declaración.
+- `<space>pd` (Peek Definition): muestra la definición en una ventana flotante sin moverse; `K` (hover) muestra la documentación/tipo.
+
 ## Archivos añadidos/modificados
 
 - `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` con `root_markers` (incluye `main.py`/`app.py`), `vim.lsp.enable(...)` y el Peek Definition `<space>pd`.
