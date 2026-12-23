@@ -1,26 +1,27 @@
 # IDE nvim + NvChad
 
-Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`), Emmet, depuración con `nvim-dap` + `debugpy`, panel de variables y navegación a definiciones.
+Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`), Emmet, depuración con `nvim-dap` + `debugpy`, panel de variables con botones clicables y navegación a definiciones.
 
 ## Requisitos
 
 - Neovim >= 0.11 (`nvim --version`)
 - `git`, `curl`, `node` + `npm` (para basedpyright), `python3` + `python3-venv` (para debugpy)
-- Fuente Nerd Font en la terminal (iconos)
+- Fuente Nerd Font en la terminal
 
 ## Instalación (paso a paso)
 
-1. (Si aún no lo tienes) Restaura tu copia de seguridad de `~/.config/nvim`:
+1. (Opcional) Restaura tu copia de seguridad de `~/.config/nvim`:
 
    ```bash
    rm -rf ~/.config/nvim
    tar -xzf ~/nvim-backups/nvim-config-20261222-024945.tar.gz -C ~/.config
    ```
 
-2. Copia esta configuración:
+2. Copia esta configuración (usa rsync para no dejar archivos viejos):
 
    ```bash
-   cp -r ~/IDE-nvim-nvchad/nvim ~/.config/nvim
+   mkdir -p ~/.config/nvim
+   rsync -a --delete ~/IDE-nvim-nvchad/nvim/ ~/.config/nvim/
    ```
 
 3. Abre Neovim y sincroniza plugins:
@@ -47,11 +48,15 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
    nvim main.py
    ```
 
-   - `:LspInfo` (o `:checkhealth lsp`) → `basedpyright` activo en `main.py`.
-   - Colócate sobre `Perro` o `presentar` y pulsa `gd` → salta a su definición.
-   - `F9` sobre `presentar(mascota)` y `F5` → elige `Launch file`.
+   El proyecto debe tener un marcador de raíz (`pyrightconfig.json`, `pyproject.toml`, `.git`, `main.py`, ...). `~/proyecto-python` ya incluye `pyrightconfig.json`.
+
+   - `:LspInfo` (o `:checkhealth lsp`) → `basedpyright` activo con `root=/home/.../proyecto-python`.
+   - Sobre `Perro`, `Gato` o `presentar` pulsa `gd` → salta a su definición.
+   - Sobre un import (`zoo.utilidades`) pulsa `gd` → abre el módulo/`__init__.py`.
+   - `F9` sobre `presentar(mascota)` y `F5` → elige la configuración `file`.
    - En la pausa: `F10` (Step Over), `F11` (Step Into), `F12` (Step Out).
-   - `<leader>du` muestra/oculta el panel con scope de variables, watches, stacks, breakpoints y consola.
+   - Al iniciar la sesión se abre el panel: izquierda variables (Scopes), Breakpoints, Stacks, Watches; abajo REPL con **botones clicables** y consola.
+   - `<leader>du` muestra/oculta el panel.
    - `<leader>dq` cierra el panel y termina la sesión.
 
 ## Atajos
@@ -76,13 +81,15 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 
 ## Archivos añadidos/modificados
 
-- `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` y `vim.lsp.enable(...)`, y el Peek Definition `<leader>pd`.
-- `lua/plugins/dap.lua`: plugins DAP y todos sus keymaps.
+- `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` con `root_markers` (incluye `main.py`/`app.py`), `vim.lsp.enable(...)` y el Peek Definition `<leader>pd`.
+- `lua/plugins/dap.lua`: `nvim-dap` con `lazy = false` (clave para que los atajos existan desde el inicio), `nvim-dap-ui` (layout + controles clicables), `nvim-dap-python`, `nvim-dap-virtual-text`; todos los keymaps DAP.
 - El resto es tu configuración NvChad original.
 
 ## Problemas comunes
 
-- `gd` no salta: `:LspInfo` debe mostrar `basedpyright`; si no, `:MasonInstall basedpyright` y reinicia.
-- `debugpy` no encontrado: `:MasonInstall debugpy`; si sigue fallando, `:MasonInstall debugpy` tras instalar `python3-venv`.
+- `gd` no salta: `:LspInfo` debe mostrar `basedpyright` y un `root` válido (no `nil`). Si no, instala con `:MasonInstall basedpyright`, asegúrate de que existe `pyrightconfig.json`/`pyproject.toml`/`.git`/`main.py` en la raíz y reinicia.
+- `F5`/`F9`/`F10` no hacen nada: el plugin DAP no se cargó; verifica `lazy = false` en `lua/plugins/dap.lua` y reinicia (en NvChad `defaults = { lazy = true }` deja los plugins sin triggers sin cargar).
+- `debugpy` no encontrado: `:MasonInstall debugpy`; si sigue fallando, instala `python3-venv` y repite.
 - El panel no aparece: debe estar en pausa (`F5` con breakpoint); `<leader>du` lo alterna.
-- `Launch file` importa mal `zoo`: abre Neovim desde la raíz del proyecto (`cd ~/proyecto-python`).
+- Los botones de depuración no se ven: están en la barra (winbar) del panel REPL inferior; requiere Neovim con `+winbar` (0.11 lo tiene).
+- `file` importa mal `zoo`: abre Neovim desde la raíz del proyecto (`cd ~/proyecto-python`).

@@ -4,7 +4,31 @@ require("nvchad.configs.lspconfig").defaults()
 -- 2. Servidores estándar (sin configuraciones especiales)
 local servers = { "html", "cssls", "emmet_ls", "basedpyright" }
 
--- 3. Configuración de emmet_ls usando la nueva API nativa de Neovim 0.11+
+-- 3. basedpyright: raíz del proyecto y resolución de imports
+vim.lsp.config("basedpyright", {
+  root_markers = {
+    "pyrightconfig.json",
+    "pyproject.toml",
+    "setup.py",
+    "setup.cfg",
+    "requirements.txt",
+    "Pipfile",
+    ".git",
+    "main.py",
+    "app.py",
+  },
+  settings = {
+    basedpyright = {
+      analysis = {
+        autoSearchPaths = true,
+        diagnosticMode = "openFilesOnly",
+        typeCheckingMode = "basic",
+      },
+    },
+  },
+})
+
+-- 4. Configuración de emmet_ls usando la nueva API nativa de Neovim 0.11+
 vim.lsp.config("emmet_ls", {
   filetypes = {
     "html", "css", "javascript", "javascriptreact", "typescriptreact",
@@ -19,10 +43,10 @@ vim.lsp.config("emmet_ls", {
   },
 })
 
--- 4. Habilitar todos los servidores (necesario en Neovim 0.11+)
+-- 5. Habilitar todos los servidores (necesario en Neovim 0.11+)
 vim.lsp.enable(servers)
 
--- 5. Peek Definition en ventana flotante sin mover el cursor
+-- 6. Peek Definition en ventana flotante sin mover el cursor
 local function peek_definition()
   local bufnr = vim.api.nvim_get_current_buf()
   local params = vim.lsp.util.make_position_params(0, "utf-8")
@@ -45,7 +69,7 @@ local function peek_definition()
       return
     end
     local line = range.start.line
-    local first = math.max(1, line - 20)
+    local first = math.max(1, line - 1)
     local last = math.min(#lines, line + 20)
     local preview = {}
     for i = first, last do
