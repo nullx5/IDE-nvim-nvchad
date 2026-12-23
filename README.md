@@ -59,6 +59,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
    - `<space>du` muestra/oculta el panel.
    - `<space>dq` cierra el panel y termina la sesión.
    - Al llegar al final de la ejecución (`F5` sin más breakpoints) el panel **no se cierra**: la consola queda visible con la salida y `[Process exited 0]` hasta que la cierres manualmente con `<space>dq` (o `<space>du`).
+   - Las pestañas de archivos abiertos por la depuración se cierran solas: al salir de una función (`F12`/Step Out) se cierra la del archivo que ya no está en la pila y, al terminar la ejecución, se cierran todas las que abrió el depurador (se conserva el archivo original y los que tengan breakpoints). El foco permanece en modo normal, así que puedes seguir haciendo clic en las pestañas.
 
 ## Atajos
 

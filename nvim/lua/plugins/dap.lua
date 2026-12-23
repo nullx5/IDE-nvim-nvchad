@@ -88,8 +88,59 @@ return {
         or (vim.uv.fs_stat(mason_python) and mason_python or "python3")
       require("dap-python").setup(python_path)
 
-      dap.listeners.after.event_initialized["dapui_config"] = function()
-        dapui.open()
+      local initial_bufs = {}
+      local debug_bufs = {}
+
+      local function is_file_buf(b)
+        return vim.api.nvim_buf_is_valid(b)
+          and vim.bo[b].buflisted
+          and vim.bo[b].buftype == ""
+          and vim.api.nvim_buf_get_name(b) ~= ""
+      end
+
+      local function buf_path(b)
+        return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":p")
+      end
+
+      local function other_initial_buf(exclude)
+        for ib in pairs(initial_bufs) do
+          if ib ~= exclude and is_file_buf(ib) then
+            return ib
+          end
+        end
+        for _, b in ipairs(vim.api.nvim_list_bufs()) do
+          if b ~= exclude and is_file_buf(b) then
+            return b
+          end
+        end
+      end
+
+      local function close_debug_buf(b)
+        if not is_file_buf(b) or vim.bo[b].modified then
+          return false
+        end
+        local has_bp = false
+        local ok_bp, bps = pcall(function()
+          return require("dap.breakpoints").get(b)
+        end)
+        if ok_bp and bps then
+          for _, list in pairs(bps) do
+            if type(list) == "table" and #list > 0 then
+              has_bp = true
+              break
+            end
+          end
+        end
+        if has_bp then
+          return false
+        end
+        if b == vim.api.nvim_get_current_buf() then
+          local fallback = other_initial_buf(b)
+          if fallback then
+            pcall(vim.api.nvim_set_current_buf, fallback)
+          end
+        end
+        return pcall(vim.api.nvim_buf_delete, b, { force = false })
       end
 
       local function keep_console_visible()
@@ -104,23 +155,88 @@ return {
           if not console_buf then
             return
           end
-          local console_win
           for _, w in ipairs(vim.api.nvim_list_wins()) do
             if vim.api.nvim_win_get_buf(w) == console_buf then
-              console_win = w
-              break
+              pcall(vim.fn.win_execute, w, "normal! G")
             end
           end
-          if console_win then
-            vim.api.nvim_set_current_win(console_win)
-            vim.cmd "normal! G"
-            vim.cmd "redraw"
-          end
+          vim.cmd "redraw"
         end, 300)
       end
 
-      dap.listeners.after.event_terminated["dapui_config"] = keep_console_visible
-      dap.listeners.after.event_exited["dapui_config"] = keep_console_visible
+      local function close_debug_bufs()
+        local closed = false
+        local pending = {}
+        for b in pairs(debug_bufs) do
+          pending[#pending + 1] = b
+        end
+        debug_bufs = {}
+        for _, b in ipairs(pending) do
+          if close_debug_buf(b) then
+            closed = true
+          end
+        end
+        if closed then
+          vim.cmd "redrawtabline"
+        end
+      end
+
+      dap.listeners.after.event_initialized["debug_cleanup"] = function()
+        initial_bufs = {}
+        debug_bufs = {}
+        for _, b in ipairs(vim.api.nvim_list_bufs()) do
+          if is_file_buf(b) then
+            initial_bufs[b] = true
+          end
+        end
+        dapui.open()
+      end
+
+      dap.listeners.after.event_stopped["debug_cleanup"] = function()
+        vim.defer_fn(function()
+          local s = dap.session()
+          if not (s and s.stopped_thread_id) then
+            return
+          end
+          local cur = vim.api.nvim_get_current_buf()
+          if is_file_buf(cur) and not initial_bufs[cur] then
+            debug_bufs[cur] = true
+          end
+          local active = {}
+          for _, thread in pairs(s.threads or {}) do
+            for _, frame in ipairs(thread.frames or {}) do
+              local p = frame.source and frame.source.path
+              if p then
+                active[vim.fn.fnamemodify(p, ":p")] = true
+              end
+            end
+          end
+          active[buf_path(cur)] = true
+          local stale = {}
+          for b in pairs(debug_bufs) do
+            if not vim.api.nvim_buf_is_valid(b) then
+              debug_bufs[b] = nil
+            elseif not active[buf_path(b)] then
+              stale[#stale + 1] = b
+            end
+          end
+          for _, b in ipairs(stale) do
+            debug_bufs[b] = nil
+            close_debug_buf(b)
+          end
+          if #stale > 0 then
+            vim.cmd "redrawtabline"
+          end
+        end, 200)
+      end
+
+      local function on_finished()
+        close_debug_bufs()
+        keep_console_visible()
+      end
+
+      dap.listeners.after.event_terminated["dapui_config"] = on_finished
+      dap.listeners.after.event_exited["dapui_config"] = on_finished
 
       map("n", "<F5>", dap.continue, { desc = "DAP: Start/Continue" })
       map("n", "<F9>", dap.toggle_breakpoint, { desc = "DAP: Toggle Breakpoint" })
