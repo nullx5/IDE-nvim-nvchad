@@ -48,7 +48,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
    nvim main.py
    ```
 
-   El proyecto debe tener un marcador de raíz (`pyrightconfig.json`, `pyproject.toml`, `.git`, `main.py`, ...). `~/proyecto-python` ya incluye `pyrightconfig.json`.
+   No hace falta añadir ningún archivo al proyecto (`pyrightconfig.json` no es necesario). basedpyright detecta la raíz por marcadores (`pyproject.toml`, `.git`, `requirements.txt`, `main.py`, `app.py`, `.venv`, ...) o, si no hay ninguno, usa el directorio desde el que abres Neovim (o el del archivo).
 
    - `:LspInfo` (o `:checkhealth lsp`) → `basedpyright` activo con `root=/home/.../proyecto-python`.
    - Sobre `Perro`, `Gato` o `presentar` pulsa `gd` → salta a su definición.
@@ -94,13 +94,13 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 
 ## Archivos añadidos/modificados
 
-- `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` con `root_markers` (incluye `main.py`/`app.py`), `vim.lsp.enable(...)` y el Peek Definition `<space>pd`.
+- `lua/configs/lspconfig.lua`: mantiene `emmet_ls`, añade `basedpyright` con detección automática de raíz (`root_dir` con marcadores y fallback al cwd/directorio del archivo), `extraPaths = { "." }`, reglas de ruido desactivadas (`reportMissingTypeArgument`, tipos desconocidos, etc.) para que un proyecto nuevo sin anotaciones no muestre errores, `vim.lsp.enable(...)` y el Peek Definition `<space>pd`.
 - `lua/plugins/dap.lua`: `nvim-dap` con `lazy = false` (clave para que los atajos existan desde el inicio), `nvim-dap-ui` (layout + controles clicables), `nvim-dap-python`, `nvim-dap-virtual-text`; todos los keymaps DAP.
 - El resto es tu configuración NvChad original.
 
 ## Problemas comunes
 
-- `gd` no salta: `:LspInfo` debe mostrar `basedpyright` y un `root` válido (no `nil`). Si no, instala con `:MasonInstall basedpyright`, asegúrate de que existe `pyrightconfig.json`/`pyproject.toml`/`.git`/`main.py` en la raíz y reinicia.
+- `gd` no salta: `:LspInfo` debe mostrar `basedpyright` y un `root` válido (no `nil`). Si no, instala con `:MasonInstall basedpyright` y reinicia; la raíz se detecta automáticamente, pero para imports relativos abre Neovim desde la raíz del proyecto (`cd mi_proyecto && nvim archivo.py`). Si el proyecto usa un entorno virtual, también puede indicarse en `pyproject.toml` o `pyrightconfig.json`, aunque no es obligatorio.
 - `F5`/`F9`/`F10` no hacen nada: el plugin DAP no se cargó; verifica `lazy = false` en `lua/plugins/dap.lua` y reinicia (en NvChad `defaults = { lazy = true }` deja los plugins sin triggers sin cargar).
 - `debugpy` no encontrado: `:MasonInstall debugpy`; si sigue fallando, instala `python3-venv` y repite.
 - El panel no aparece: debe estar en pausa (`F5` con breakpoint); `<space>du` lo alterna.

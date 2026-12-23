@@ -5,24 +5,72 @@ require("nvchad.configs.lspconfig").defaults()
 local servers = { "html", "cssls", "emmet_ls", "basedpyright" }
 
 -- 3. basedpyright: raíz del proyecto y resolución de imports
+-- Funciona en cualquier proyecto Python sin configurar nada:
+-- detecta la raíz por marcadores o usa el directorio del proyecto actual.
+local python_root_markers = {
+  "pyrightconfig.json",
+  "pyproject.toml",
+  "setup.py",
+  "setup.cfg",
+  "requirements.txt",
+  "Pipfile",
+  "poetry.lock",
+  "uv.lock",
+  "tox.ini",
+  ".git",
+  ".venv",
+  "venv",
+  "main.py",
+  "app.py",
+  "manage.py",
+}
+
+local function python_root(bufnr, on_dir)
+  local root = vim.fs.root(bufnr, python_root_markers)
+  if root then
+    on_dir(root)
+    return
+  end
+
+  local fname = vim.api.nvim_buf_get_name(bufnr)
+  local cwd = vim.fn.getcwd()
+  local home = vim.fn.expand("~")
+
+  if fname == "" then
+    root = cwd
+  elseif
+    cwd ~= "/"
+    and cwd ~= home
+    and fname:sub(1, #cwd + 1) == cwd .. "/"
+  then
+    root = cwd
+  else
+    root = vim.fs.dirname(fname)
+  end
+
+  on_dir(root)
+end
+
 vim.lsp.config("basedpyright", {
-  root_markers = {
-    "pyrightconfig.json",
-    "pyproject.toml",
-    "setup.py",
-    "setup.cfg",
-    "requirements.txt",
-    "Pipfile",
-    ".git",
-    "main.py",
-    "app.py",
-  },
+  root_dir = python_root,
   settings = {
     basedpyright = {
       analysis = {
         autoSearchPaths = true,
         diagnosticMode = "openFilesOnly",
         typeCheckingMode = "basic",
+        extraPaths = { "." },
+        diagnosticSeverityOverrides = {
+          reportImportCycles = "none",
+          reportImplicitOverride = "none",
+          reportMissingParameterType = "none",
+          reportMissingTypeArgument = "none",
+          reportUnannotatedClassAttribute = "none",
+          reportUnknownArgumentType = "none",
+          reportUnknownMemberType = "none",
+          reportUnknownParameterType = "none",
+          reportUnknownVariableType = "none",
+        },
       },
     },
   },
