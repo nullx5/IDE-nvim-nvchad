@@ -91,12 +91,36 @@ return {
       dap.listeners.after.event_initialized["dapui_config"] = function()
         dapui.open()
       end
-      dap.listeners.before.event_terminated["dapui_config"] = function()
-        dapui.close()
+
+      local function keep_console_visible()
+        vim.defer_fn(function()
+          local console_buf
+          for _, b in ipairs(vim.api.nvim_list_bufs()) do
+            if vim.api.nvim_buf_is_valid(b) and vim.bo[b].filetype == "dapui_console" then
+              console_buf = b
+              break
+            end
+          end
+          if not console_buf then
+            return
+          end
+          local console_win
+          for _, w in ipairs(vim.api.nvim_list_wins()) do
+            if vim.api.nvim_win_get_buf(w) == console_buf then
+              console_win = w
+              break
+            end
+          end
+          if console_win then
+            vim.api.nvim_set_current_win(console_win)
+            vim.cmd "normal! G"
+            vim.cmd "redraw"
+          end
+        end, 300)
       end
-      dap.listeners.before.event_exited["dapui_config"] = function()
-        dapui.close()
-      end
+
+      dap.listeners.after.event_terminated["dapui_config"] = keep_console_visible
+      dap.listeners.after.event_exited["dapui_config"] = keep_console_visible
 
       map("n", "<F5>", dap.continue, { desc = "DAP: Start/Continue" })
       map("n", "<F9>", dap.toggle_breakpoint, { desc = "DAP: Toggle Breakpoint" })

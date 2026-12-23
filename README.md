@@ -58,6 +58,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
    - Al iniciar la sesión se abre el panel: izquierda variables (Scopes), Breakpoints, Stacks, Watches; abajo REPL con **botones clicables** y consola.
    - `<space>du` muestra/oculta el panel.
    - `<space>dq` cierra el panel y termina la sesión.
+   - Al llegar al final de la ejecución (`F5` sin más breakpoints) el panel **no se cierra**: la consola queda visible con la salida y `[Process exited 0]` hasta que la cierres manualmente con `<space>dq` (o `<space>du`).
 
 ## Atajos
 
