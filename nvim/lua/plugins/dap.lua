@@ -39,6 +39,49 @@ return {
 
       require("nvim-dap-virtual-text").setup()
 
+      local function define_dap_signs()
+        vim.api.nvim_set_hl(0, "DapBreakpointIcon", { fg = "#ff5555" })
+        vim.api.nvim_set_hl(0, "DapBreakpointConditionIcon", { fg = "#e7c547" })
+        vim.api.nvim_set_hl(0, "DapBreakpointRejectedIcon", { fg = "#6c7380" })
+        vim.api.nvim_set_hl(0, "DapLogPointIcon", { fg = "#7aa2f7" })
+        vim.api.nvim_set_hl(0, "DapStoppedIcon", { fg = "#ffcc00", bold = true })
+        vim.api.nvim_set_hl(0, "DapStoppedLine", { bg = "#2f3b4c" })
+
+        vim.fn.sign_define("DapBreakpoint", {
+          text = "●",
+          texthl = "DapBreakpointIcon",
+          linehl = "",
+          numhl = "",
+        })
+        vim.fn.sign_define("DapBreakpointCondition", {
+          text = "◆",
+          texthl = "DapBreakpointConditionIcon",
+          linehl = "",
+          numhl = "",
+        })
+        vim.fn.sign_define("DapBreakpointRejected", {
+          text = "●",
+          texthl = "DapBreakpointRejectedIcon",
+          linehl = "",
+          numhl = "",
+        })
+        vim.fn.sign_define("DapLogPoint", {
+          text = "◆",
+          texthl = "DapLogPointIcon",
+          linehl = "",
+          numhl = "",
+        })
+        vim.fn.sign_define("DapStopped", {
+          text = "▶",
+          texthl = "DapStoppedIcon",
+          linehl = "DapStoppedLine",
+          numhl = "",
+        })
+      end
+
+      define_dap_signs()
+      vim.api.nvim_create_autocmd("ColorScheme", { callback = define_dap_signs })
+
       local mason_adapter = vim.fn.stdpath "data" .. "/mason/bin/debugpy-adapter"
       local mason_python = vim.fn.stdpath "data" .. "/mason/packages/debugpy/venv/bin/python"
       local python_path = vim.fn.executable(mason_adapter) == 1 and mason_adapter
