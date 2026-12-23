@@ -10,28 +10,34 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 
 ## Instalación (paso a paso)
 
-1. (Opcional) Restaura tu copia de seguridad de `~/.config/nvim`:
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/nullx5/IDE-nvim-nvchad.git ~/IDE-nvim-nvchad
+   ```
+
+2. (Opcional) Restaura tu copia de seguridad de `~/.config/nvim`:
 
    ```bash
    rm -rf ~/.config/nvim
    tar -xzf ~/nvim-backups/nvim-config-20261222-024945.tar.gz -C ~/.config
    ```
 
-2. Copia esta configuración (usa rsync para no dejar archivos viejos):
+3. Copia la configuración del repo (usa rsync para no dejar archivos viejos):
 
    ```bash
    mkdir -p ~/.config/nvim
    rsync -a --delete ~/IDE-nvim-nvchad/nvim/ ~/.config/nvim/
    ```
 
-3. Abre Neovim y sincroniza plugins:
+4. Abre Neovim y sincroniza plugins:
 
    ```bash
    nvim
    :Lazy sync
    ```
 
-4. Instala los binarios que usa el IDE (requiere red):
+5. Instala los binarios que usa el IDE (requiere red):
 
    ```vim
    :MasonInstall basedpyright debugpy
@@ -39,9 +45,9 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 
    Si `debugpy` falla por falta de venv: `sudo apt install python3-venv` y repite.
 
-5. Cierra y vuelve a abrir Neovim.
+6. Cierra y vuelve a abrir Neovim.
 
-6. Comprueba con el proyecto de ejemplo:
+7. Comprueba con el proyecto de ejemplo:
 
    ```bash
    cd ~/proyecto-python
