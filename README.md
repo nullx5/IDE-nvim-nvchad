@@ -97,6 +97,9 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 | Crear archivo | con el panel de archivos abierto `a` |
 | Crear carpeta | con el panel de archivos abierto `a` y `/` al final|
 | Eliminar archivo o carpeta | `d` | 
+| Copiar archivo | `c` |
+| Cortar archivo | `x` | 
+| Pegar archivo | `p` |
 
 | REPL de depuración | `<space>dr` |
 | Diagnósticos LSP (loclist) | `<space>ds` |
