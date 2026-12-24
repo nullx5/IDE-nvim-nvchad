@@ -2,6 +2,8 @@
 
 Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`), Emmet, depuración con `nvim-dap` + `debugpy`, panel de variables con botones clicables de depurracion y navegación a definiciones.
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bb0da0f0-46f9-4aec-ba2d-17db678af483" />
+
 ## Requisitos
 
 - Neovim >= 0.11 (`nvim --version`)
