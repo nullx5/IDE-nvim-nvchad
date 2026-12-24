@@ -87,6 +87,14 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 | Ir a la Definicion (flotante) | `<space>pd` |
 | Panel de variables / DAP UI | `<space>du` |
 | Cerrar UI y terminar sesión | `<space>dq` |
+| Navegar entre pestañas | `tab` |
+| Cerrar pestaña | `space + x` |
+| Recuperar pestaña | `space + fo` |
+| Abrir panel de archivos | `space + e` |
+| Cerrar panel de archivos | `space + q` |
+| Abrir/Cerrar terminal flotante | `alt + i` |
+| Abrir/Cerrar terminal normal | `alt + h` |
+
 | REPL de depuración | `<space>dr` |
 | Diagnósticos LSP (loclist) | `<space>ds` |
 | Formatear | `<space>fm` |
