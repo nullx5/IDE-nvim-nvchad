@@ -100,7 +100,10 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 | Copiar archivo | `c` |
 | Cortar archivo | `x` | 
 | Pegar archivo | `p` |
-
+| Comentar lineas | `gc` |
+| Descomnetar linea | `gc` |
+| Deshacer | `u` |
+| Rehacer | `ctrol + o` |
 | REPL de depuración | `<space>dr` |
 | Diagnósticos LSP (loclist) | `<space>ds` |
 | Formatear | `<space>fm` |
