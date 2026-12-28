@@ -88,6 +88,41 @@ return {
         or (vim.uv.fs_stat(mason_python) and mason_python or "python3")
       require("dap-python").setup(python_path)
 
+      -- JavaScript / TypeScript con js-debug-adapter (Mason)
+      local js_debug_server = vim.fn.stdpath "data"
+        .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js"
+      if vim.uv.fs_stat(js_debug_server) then
+        local node_bin = vim.fn.exepath "node"
+        if node_bin == "" then
+          node_bin = "node"
+        end
+
+        dap.adapters["pwa-node"] = {
+          type = "server",
+          host = "localhost",
+          port = "${port}",
+          executable = {
+            command = node_bin,
+            args = { js_debug_server, "${port}" },
+          },
+        }
+
+        for _, language in ipairs { "javascript", "javascriptreact", "typescript", "typescriptreact" } do
+          dap.configurations[language] = {
+            {
+              type = "pwa-node",
+              request = "launch",
+              name = "file",
+              program = "${file}",
+              cwd = "${workspaceFolder}",
+              rootPath = "${workspaceFolder}",
+              sourceMaps = true,
+              skipFiles = { "<node_internals>/**" },
+            },
+          }
+        end
+      end
+
       local initial_bufs = {}
       local debug_bufs = {}
 

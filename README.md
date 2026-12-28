@@ -1,13 +1,13 @@
 # IDE nvim + NvChad
 
-Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`), Emmet, depuración con `nvim-dap` + `debugpy`, panel de variables con botones clicables de depurracion y navegación a definiciones.
+Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScript: LSP (`basedpyright`, `vtsls`), Emmet, depuración con `nvim-dap` + `debugpy` / `js-debug-adapter`, panel de variables con botones clicables de depurracion y navegación a definiciones.
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bb0da0f0-46f9-4aec-ba2d-17db678af483" />
 
 ## Requisitos
 
 - Neovim >= 0.11 (`nvim --version`)
-- `git`, `curl`, `node` + `npm` (para basedpyright), `python3` + `python3-venv` (para debugpy)
+- `git`, `curl`, `node` + `npm` (para basedpyright, vtsls y js-debug-adapter), `python3` + `python3-venv` (para debugpy)
 - Fuente Nerd Font en la terminal
 
 ## Instalación (paso a paso)
@@ -42,7 +42,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python: LSP (`basedpyright`
 5. Instala los binarios que usa el IDE (requiere red):
 
    ```vim
-   :MasonInstall basedpyright debugpy
+   :MasonInstall basedpyright debugpy vtsls js-debug-adapter
    ```
 
    Si `debugpy` falla por falta de venv: `sudo apt install python3-venv` y repite.

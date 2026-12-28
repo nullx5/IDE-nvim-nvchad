@@ -2,7 +2,7 @@
 require("nvchad.configs.lspconfig").defaults()
 
 -- 2. Servidores estándar (sin configuraciones especiales)
-local servers = { "html", "cssls", "emmet_ls", "basedpyright" }
+local servers = { "html", "cssls", "emmet_ls", "basedpyright", "vtsls" }
 
 -- 3. basedpyright: raíz del proyecto y resolución de imports
 -- Funciona en cualquier proyecto Python sin configurar nada:
@@ -71,6 +71,63 @@ vim.lsp.config("basedpyright", {
           reportUnknownParameterType = "none",
           reportUnknownVariableType = "none",
         },
+      },
+    },
+  },
+})
+
+-- 3b. vtsls: JavaScript/TypeScript (definiciones, diagnósticos, etc.)
+-- Detecta la raíz por marcadores de proyecto JS/TS o usa el cwd/directorio del archivo.
+local js_root_markers = {
+  "package.json",
+  "package-lock.json",
+  "yarn.lock",
+  "pnpm-lock.yaml",
+  "bun.lock",
+  "bun.lockb",
+  "jsconfig.json",
+  "tsconfig.json",
+  ".git",
+  "main.js",
+}
+
+local function js_root(bufnr, on_dir)
+  local root = vim.fs.root(bufnr, js_root_markers)
+  if root then
+    on_dir(root)
+    return
+  end
+
+  local fname = vim.api.nvim_buf_get_name(bufnr)
+  local cwd = vim.fn.getcwd()
+  local home = vim.fn.expand("~")
+
+  if fname == "" then
+    root = cwd
+  elseif
+    cwd ~= "/"
+    and cwd ~= home
+    and fname:sub(1, #cwd + 1) == cwd .. "/"
+  then
+    root = cwd
+  else
+    root = vim.fs.dirname(fname)
+  end
+
+  on_dir(root)
+end
+
+vim.lsp.config("vtsls", {
+  root_dir = js_root,
+  settings = {
+    typescript = {
+      tsserver = {
+        maxTsServerMemory = 4096,
+      },
+    },
+    javascript = {
+      suggest = {
+        autoImports = true,
       },
     },
   },
