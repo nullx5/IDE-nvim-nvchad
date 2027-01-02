@@ -125,3 +125,6 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 - `gD` (Go to Declaration): salta a la declaración.
 - `<space>pd` (Peek Definition): muestra la definición en una ventana flotante sin moverse.
 
+### NOTAS
+> Diffview compara lo que se le pasa como revisión a :DiffviewOpen:
+- Enter sobre un commit en GitGraph ejecuta `DiffviewOpen <hash>^!`, es decir, compara ese commit contra su padre: muestra exactamente los cambios introducidos por ese commit. Si es el commit raíz, lo compara contra el árbol vacío.
