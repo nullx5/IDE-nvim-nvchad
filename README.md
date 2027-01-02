@@ -117,6 +117,8 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 | Cerrar Gitgraph | `q` |
 | Abrir diffview | `space + g d` |
 | cerrar diffview | `space + g D` |
+| Historial de commits del repo | `space + gH` |
+| Historial de commits de un archivo | `space + gh` |
 | REPL de depuración | `<space>dr` |
 | Diagnósticos LSP (loclist) | `<space>ds` |
 | Formatear | `<space>fm` |
