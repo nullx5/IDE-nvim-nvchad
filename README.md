@@ -77,6 +77,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 
 | Acción | Tecla |
 |---|---|
+| Cambiar theme | `space + t h` |
 | Abrir panel de archivos | `space + e` |
 | Cerrar panel de archivos | `space + q` |
 | Cambiar a panel izquierdo | `ctrl + h` |
@@ -87,6 +88,10 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 | Pegar archivo | `p` |
 | Cortar archivo | `x` | 
 | Eliminar archivo o carpeta | `d` | 
+| Ver ruta de archivo, size y fecha creacion | `ctrl + k` |
+| Buscar archivos | `space + f f ` |
+| Buscar palabra en archivos | ` space + f w ` |
+| Buscar archivos recientes | ` space + f o` |
 | Navegar entre pestañas | `tab` |
 | Cerrar pestaña | `space + x` |
 | Recuperar pestaña | `space + fo` |
@@ -107,6 +112,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 | Descomnetar linea | `gc` |
 | Deshacer | `u` |
 | Rehacer | `ctrl + o` |
+| Git status | `space + gt`| 
 | Abrir Gitgraph | `space + g g` |
 | Cerrar Gitgraph | `q` |
 | Abrir diffview | `space + g d` |
@@ -114,6 +120,7 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 | REPL de depuración | `<space>dr` |
 | Diagnósticos LSP (loclist) | `<space>ds` |
 | Formatear | `<space>fm` |
+| Abre la hoja de atajos completa | `space + c h` |
 
 ## Eventos de depuración
 
