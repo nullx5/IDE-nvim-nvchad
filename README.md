@@ -2,7 +2,8 @@
 
 Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScript: LSP (`basedpyright`, `vtsls`), Emmet, depuración con `nvim-dap` + `debugpy` / `js-debug-adapter`, panel de variables con botones clicables de depurracion y navegación a definiciones.
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bb0da0f0-46f9-4aec-ba2d-17db678af483" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/89fb9bf4-deb0-46e4-9929-9c6615ad2399" />
+
 
 ## Requisitos
 
