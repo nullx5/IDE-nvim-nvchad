@@ -76,6 +76,21 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 
 | Acción | Tecla |
 |---|---|
+| Abrir panel de archivos | `space + e` |
+| Cerrar panel de archivos | `space + q` |
+| Cambiar a panel izquierdo | `ctrl + h` |
+| Cambiar a panel derecho | `ctrl + l` |
+| Crear archivo | con el panel de archivos abierto `a` |
+| Crear carpeta | con el panel de archivos abierto `a` y `/` al final|
+| Copiar archivo | `c` |
+| Pegar archivo | `p` |
+| Cortar archivo | `x` | 
+| Eliminar archivo o carpeta | `d` | 
+| Navegar entre pestañas | `tab` |
+| Cerrar pestaña | `space + x` |
+| Recuperar pestaña | `space + fo` |
+| Abrir/Cerrar terminal flotante | `alt + i` |
+| Abrir/Cerrar terminal normal | `alt + h` |
 | Punto de interrupción | `F9` |
 | Iniciar / Continuar | `F5` |
 | Step Into | `F11` |
@@ -87,23 +102,10 @@ Configuración de Neovim (NvChad v2.5) como IDE para Python y JavaScript/TypeScr
 | Ir a la Definicion (flotante) | `<space>pd` |
 | Panel de variables / DAP UI | `<space>du` |
 | Cerrar UI y terminar sesión | `<space>dq` |
-| Navegar entre pestañas | `tab` |
-| Cerrar pestaña | `space + x` |
-| Recuperar pestaña | `space + fo` |
-| Abrir panel de archivos | `space + e` |
-| Cerrar panel de archivos | `space + q` |
-| Abrir/Cerrar terminal flotante | `alt + i` |
-| Abrir/Cerrar terminal normal | `alt + h` |
-| Crear archivo | con el panel de archivos abierto `a` |
-| Crear carpeta | con el panel de archivos abierto `a` y `/` al final|
-| Eliminar archivo o carpeta | `d` | 
-| Copiar archivo | `c` |
-| Cortar archivo | `x` | 
-| Pegar archivo | `p` |
 | Comentar lineas | `gc` |
 | Descomnetar linea | `gc` |
 | Deshacer | `u` |
-| Rehacer | `ctrol + o` |
+| Rehacer | `ctrl + o` |
 | Abrir Gitgraph | `space + g g` |
 | Cerrar Gitgraph | `q` |
 | Abrir diffview | `space + g d` |
